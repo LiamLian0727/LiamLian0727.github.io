@@ -65,6 +65,9 @@ time { flex: none; font-size: 12px; font-weight: 500; color: var(--muted); font-
 .older > summary { margin-top: 5px; }
 .older[open] > summary { margin-bottom: 8px; }
 .gallery div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr)); gap: 8px; margin-top: 8px; }
+@media (min-width: 600px) {
+  .gallery-three div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .gallery img { display: block; width: 100%; border-radius: 4px; }
 
 .key, .venue, .summary { font-size: 12.5px; color: var(--muted); }
