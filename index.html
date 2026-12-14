@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=EB+Garamond:wght@500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC&amp;display=swap&amp;text=一中丽之五京仕位元光关具创北十向器图奖子学年心播新景智机村杰甲益破突纪线美联能臻见身迈连量金闻院">
-  <link rel="stylesheet" href="stylesheet.css?v=20261214-2">
+  <link rel="stylesheet" href="stylesheet.css?v=20261214-3">
 </head>
 <body>
   <nav aria-label="Main">
@@ -528,5 +528,26 @@
     </section>
   </main>
   <footer>© Shijie Lian · Updated December 2026 · Design inspired by <a href="https://liyutong03.github.io/">Yutong Li</a></footer>
+  <dialog id="image-preview" aria-label="Image preview">
+    <button type="button" aria-label="Close image preview">×</button>
+    <img alt="">
+  </dialog>
+  <script>
+    const preview = document.getElementById('image-preview');
+    const fullImage = preview.querySelector('img');
+    if (preview.showModal) {
+      document.querySelectorAll('a.portrait, .gallery a, a.figure').forEach(link => {
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          fullImage.alt = link.querySelector('img').alt;
+          fullImage.src = link.href;
+          preview.showModal();
+        });
+      });
+      preview.addEventListener('click', () => preview.close());
+    }
+  </script>
 </body>
 </html>

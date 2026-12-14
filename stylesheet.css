@@ -70,6 +70,39 @@ time { flex: none; font-size: 12px; font-weight: 500; color: var(--muted); font-
 }
 .gallery img { display: block; width: 100%; border-radius: 4px; }
 
+a[aria-haspopup="dialog"] { cursor: zoom-in; }
+html:has(#image-preview[open]) { overflow: hidden; scrollbar-gutter: stable; }
+#image-preview:not([open]) { display: none; }
+#image-preview {
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+#image-preview::backdrop { background: rgb(9 15 25 / 85%); cursor: zoom-out; }
+#image-preview img {
+  display: block;
+  max-width: 96vw;
+  max-height: 86vh;
+  max-height: 86dvh;
+  background: white;
+}
+#image-preview button {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 55%);
+  color: white;
+  font: 30px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
 .key, .venue, .summary { font-size: 12.5px; color: var(--muted); }
 .key { margin-bottom: 10px; }
 .publication {
